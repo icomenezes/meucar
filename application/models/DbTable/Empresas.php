@@ -121,7 +121,7 @@ class Application_Model_DbTable_Empresas extends Zend_Db_Table_Abstract
 		array('*')
 		);
 		
-		$row->where('e.id = ?', $idEmpresa);
+		$row->where('e.id = ?', (int) $idEmpresa);
 
 		$row->limit(1);
 
@@ -216,9 +216,9 @@ class Application_Model_DbTable_Empresas extends Zend_Db_Table_Abstract
 		
 		$row->order('e.cidade ASC');
 		
-		if($idModelo != "nada"){
+		if($idModelo != "nada" && (int) $idModelo > 0){
 		
-			$row->where('v.id_modelo = ' .$idModelo);
+			$row->where('v.id_modelo = ?', (int) $idModelo);
 		
 		}
 
