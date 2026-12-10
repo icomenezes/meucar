@@ -339,8 +339,15 @@ class CarrosUsadosController extends Zend_Controller_Action {
 
       if ($this->_getParam('fn') == "envia_interesse"){
 
-         $dados['id_empresa'] = $this->_getParam('id_empresa');
-         $dados['id_veiculo'] = $this->_getParam('id_veiculo');
+         // Rota publica: bots chamam sem parametros ou com lixo. Sem ids validos nao ha o que enviar.
+         $dados['id_empresa'] = (int) $this->_getParam('id_empresa');
+         $dados['id_veiculo'] = (int) $this->_getParam('id_veiculo');
+
+         if ($dados['id_empresa'] <= 0 || $dados['id_veiculo'] <= 0) {
+            $this->getResponse()->setHttpResponseCode(400);
+            echo "Parametros invalidos";
+            return;
+         }
          $dados['nome_cliente'] = $this->_getParam('nome');
          $dados['email'] = $this->_getParam('email');
          $dados['telefone'] = $this->_getParam('telefone');
